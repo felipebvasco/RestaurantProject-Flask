@@ -1,0 +1,32 @@
+{% extends "template.html" %}
+{% block conteudo %}
+<a href="{{url_for('index')}}" class="btn btn-secondary espacocima">Voltar</a>
+<table class="table table-dark">
+  <thead class="thead-default">
+    <tr>
+      <th>Nome</th>
+      <th>Base</th>
+      <th>Tamanho</th>
+      <th>Álcoolica</th>
+      <th>Preço</th>
+      <th>Manipular</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for bebida in bebidas %}
+    <tr>
+      <td>{{ bebida.nome }}</td>
+      <td>{{ bebida.base }}</td>
+      <td>{% if (bebida.tamanho >= 1000):%}{{ bebida.tamanho/1000}}L{% endif %}{% if bebida.tamanho < 1000 %}{{bebida.tamanho}}ml{% endif %}</td>
+      <td>{% if bebida.alcool == 1 %}Sim{% endif%} {% if bebida.alcool == 0 %}Não{% endif %}</td>
+      <td>R${{ bebida.preco }}</td>
+      <td>
+        <a href="{{ url_for('editar_bebida', id=bebida.id) }}">Editar</a>
+        <a href="{{ url_for('deletar_bebida', id=bebida.id) }}">Deletar</a>
+      </td>
+    {% endfor %}
+    </tr>
+  </tbody>
+</table>
+<a href="{{url_for('nova_bebida')}}" class="btn btn-secondary">Novo Bebida</a>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'template.html' %}
+{% block conteudo %}
+<form class="formularioJogo" action={{url_for('atualizar_bebida')}} method="post" enctype="multipart/form-data">
+    
+    <figure class="img-thumbnail col-md-4 formularioImagem">
+        <img class="img-fluid" src="{{ url_for('imagem', nome_arquivo=capa_jogo) }}">
+        <figcaption>
+            <label class="fileContainer">
+                Mudar Capa
+                <input class="arquivo" type="file" accept=".jpg" name="arquivo">
+            </label>
+        </figcaption>
+    </figure>
+
+    <fieldset>
+        <input type="hidden" name="id" value="{{id}}">
+        {{ form.csrf_token()}}
+        <div class="form-group">
+          {{ form.nome.label(class="form-label text-light") }}
+          {{ form.nome(class="form-control inputBox") }}
+        </div>
+        <div class="form-group">
+            {{ form.base.label(class="form-label text-light") }}
+            {{ form.base(class="form-control inputBox") }}
+        </div>
+        <div class="form-group">
+           {{ form.tamanho.label(class="form-label text-light") }}
+           {{ form.tamanho(class="form-control inputBox") }}
+        </div>
+         <div class="form-group">
+            {{ form.preco.label(class="form-label text-light") }}
+            {{ form.preco(class="form-control inputBox")}}
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" id="alcoolica1" name="alcool" value="1" checked>
+            <label class="form-check-label text-light" for="alcoolica1">Alcoolica</label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="alcool" value="0">
+            <label class="form-check-label text-light" for="alcoolica2">Não Alcoolica</label>
+        </div>
+        <div class="form-group buttons">
+            {{ form.salvar(class="btn btn-secondary") }}
+            <a href="{{ url_for('bebidas') }}" class="btn btn-secondary">Voltar</a>
+        </div>
+    </fieldset>
+</form>
+
+{% endblock %}

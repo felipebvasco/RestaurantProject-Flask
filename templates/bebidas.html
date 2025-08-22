@@ -1,0 +1,26 @@
+{% extends "template.html" %}
+{% block conteudo %}
+<table class="table table-dark">
+  <thead class="thead-default">
+    <tr>
+      <th>Nome</th>
+      <th>Base</th>
+      <th>Tamanho</th>
+      <th>Álcoolica</th>
+      <th>Preço</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for bebida in bebidas %}
+    <tr>
+      <td>{{ bebida.nome }}</td>
+      <td>{{ bebida.base }}</td>
+      <td>{% if (bebida.tamanho >= 1000):%}{{ bebida.tamanho/1000}}L{% endif %}{% if bebida.tamanho < 1000 %}{{bebida.tamanho}}ml{% endif %}</td>
+      <td>{% if bebida.alcool == 1 %}Sim{% endif%} {% if bebida.alcool == 0 %}Não{% endif %}</td>
+      <td>R${{ bebida.preco }}</td>
+    {% endfor %}
+    </tr>
+  </tbody>
+</table>
+<a href="{{url_for('index')}}" class="btn btn-secondary">Voltar</a>
+{% endblock %}

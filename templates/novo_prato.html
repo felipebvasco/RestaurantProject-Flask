@@ -1,0 +1,43 @@
+{% extends 'template.html' %}
+{% block conteudo %}
+<form class="formularioJogo" action={{url_for('criar_prato')}} method="post" enctype="multipart/form-data">
+
+    <figure class="img-thumbnail col-md-4 formularioImagem">
+        <img class="img-fluid" src="{{ url_for('imagem', nome_arquivo='capa_padrao.jpg') }}">
+        <figcaption>
+            <label class="fileContainer">
+                Mudar Capa
+                <input class="arquivo" type="file" accept=".jpg" name="arquivo">
+            </label>
+        </figcaption>
+    </figure>
+    <fieldset>
+        {{form.csrf_token()}}
+        <div class="form-group">
+           {{ form.nome.label(class="form-label text-light") }}
+           {{ form.nome(class="form-control inputBox")}}
+        </div>
+        <div class="form-group">
+            {{ form.proteina.label(class="form-label text-light") }}
+            {{ form.proteina(class="form-control inputBox") }}
+        </div>
+        <div class="form-group">
+            {{ form.peso.label(class="form-label text-light") }}
+            {{ form.peso(class="form-control inputBox") }}
+        </div>
+        <div class="form-group">
+            {{ form.origem.label(class="form-label text-light") }}
+            {{ form.origem(class="form-control inputBox") }}
+        </div>
+        <div class="form-group">
+            {{ form.preco.label(class="form-label text-light") }}
+            {{ form.preco(class="form-control inputBox") }}
+        </div>
+        <div class="form-group buttons">
+            {{ form.salvar(class="btn btn-secondary") }}
+            <a href="{{url_for('index')}}" class="btn btn-secondary">Voltar</a>
+        </div>>
+    </fieldset>
+
+
+{% endblock %}

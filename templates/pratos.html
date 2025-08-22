@@ -1,0 +1,26 @@
+{% extends 'template.html' %}
+{% block conteudo %}
+<table class="table table-dark">
+  <thead class="thead-default">
+    <tr>
+      <th>Nome</th>
+      <th>Proteína</th>
+      <th>Peso</th>
+      <th>Origem</th>
+      <th>Preço</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for prato in pratos %}
+    <tr>
+      <td>{{ prato.nome }}</td>
+      <td>{{ prato.proteina }}</td>
+      <td>{{ prato.peso }}g</td>
+      <td>{{ prato.origem }}</td>
+      <td>R${{ prato.preco }}</td>
+    {% endfor %}
+    </tr>
+  </tbody>
+</table>
+<a href="{{url_for('index')}}" class="btn btn-secondary">Voltar</a>
+{% endblock %}

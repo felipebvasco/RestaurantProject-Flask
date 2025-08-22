@@ -1,0 +1,40 @@
+{% extends 'template.html' %}
+{% block conteudo %}
+
+<p class="h1 text-light">Cardápio<br/><br/></p>
+<p class="h2 text-light">Pratos</p>
+
+{% for prato in pratos %}
+<div class="container d-inline-flex p-2 flex-row">
+<!-- <p class="text-light h3">Placeholder da Imagem</p> -->
+<div class="d-inline-flex p-2 flex-column">
+<img src="/uploads/{{lista1[prato.id]}}" width="450" height="250">
+<p class="text-light">Nome: {{prato.nome}}</p>
+<p class="text-light">Proteina: {{prato.proteina}}</p>
+<p class="text-light">Peso: {{prato.peso}}g</p>
+<p class="text-light">Culinária: {{prato.origem}}</p>
+<p class="text-light">Preço: R${{prato.preco}}</p>
+<p><br/><br/><br/></p>
+</div>
+</div>
+{% endfor %}
+
+<p class="h2 text-light">Bebidas</p>
+{% for bebida in bebidas %}
+<div class="container">
+<!-- <p class="text-light h3">Imagem da Bebida</p> -->
+<img src="/uploads/{{lista2[bebida.id]}}" width="450" height="250">
+<p class="text-light">Nome: {{bebida.nome}}</p>
+<p class="text-light">base: {{bebida.base}}</p>
+<p class="text-light">tamanho: {{bebida.tamanho}}ml</p>
+{% if bebida.alcool == 1: %}
+<p class="text-light">alcoolica: Sim</p>
+{% endif %}
+{% if bebida.alcool == 0: %}
+<p class="text-light">alcoolica: Não</p>
+{% endif %}
+<p class="text-light">Preço: R${{bebida.preco}}</p>
+<p><br/><br/><br/></p>
+</div>
+{% endfor %}
+{% endblock %}

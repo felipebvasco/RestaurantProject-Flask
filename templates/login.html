@@ -1,0 +1,31 @@
+{% extends 'template.html' %}
+{% block conteudo %}
+<div class="container">
+    {% with messages = get_flashed_messages() %}
+            {% if messages %} 
+                <ul id="messages" class="list-unstyled">
+                {% for message in messages %}
+                    <li class="alert alert-success">{{ message }}</li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        
+    <h1> Faça seu login</h1>
+    <form method="post" action={{url_for('autenticar')}}>
+        {{ form.csrf_token()}}
+        <div>
+            {{ form.nickname.label(class="form-label text-light") }}
+            {{ form.nickname(class="form-control") }}
+        </div>
+        <div>
+            {{ form.senha.label(class="form-label text-light") }}
+            {{ form.senha(class="form-control") }}
+        </div>
+        <div>
+            {{ form.login(class="btn btn-secondary") }}
+        </div>
+    </form>
+</div>
+{% endblock %}

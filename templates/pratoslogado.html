@@ -1,0 +1,32 @@
+{% extends 'template.html' %}
+{% block conteudo %}
+<a href="{{url_for('index')}}" class="btn btn-secondary espacocima">Voltar</a>
+<table class="table table-dark">
+  <thead class="thead-default">
+    <tr>
+      <th>Nome</th>
+      <th>Proteína</th>
+      <th>Peso</th>
+      <th>Origem</th>
+      <th>Preço</th>
+      <th>Manipular</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for prato in pratos %}
+    <tr>
+      <td>{{ prato.nome }}</td>
+      <td>{{ prato.proteina }}</td>
+      <td>{{ prato.peso }}g</td>
+      <td>{{ prato.origem }}</td>
+      <td>R${{ prato.preco }}</td>
+      <td>
+        <a href="{{url_for('editar_prato', id=prato.id)}}">Editar</a>
+        <a href="{{url_for('deletar_prato', id=prato.id)}}">Deletar</a>  
+      </td>
+    {% endfor %}
+    </tr>
+  </tbody>
+</table>
+<a href="{{url_for('novo_prato')}}" class="btn btn-secondary">Novo Prato</a>
+{% endblock %}
